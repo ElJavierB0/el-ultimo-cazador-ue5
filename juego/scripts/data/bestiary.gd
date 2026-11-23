@@ -36,6 +36,36 @@ const ENEMIES := {
 			{"name": "Juramento roto", "power": 0, "weight": 1, "effect": "raise_atk"},
 		],
 	},
+	# ---------- Nivel 2: Pantano de Bruma ----------
+	"esqueleto": {
+		"name": "Esqueleto Errante", "type": "nomuerto", "hp": 24, "atk": 6, "def": 1, "xp": 45, "score": 120, "coins": 4,
+		"model": {"file": "Skeleton_Minion", "height": 1.6, "eyes": Color("#7dff6a"),
+			"hue": 0.08, "sat": 0.7, "light": 0.8, "tint": Color("#8fa88a"), "tint_amount": 0.25},
+		"moves": [
+			{"name": "Garra ósea", "power": 4, "weight": 3},
+			{"name": "Chasquido", "power": 2, "weight": 2, "effect": "lower_def"},
+		],
+	},
+	"asesino": {
+		"name": "Asesino Óseo", "type": "nomuerto", "hp": 28, "atk": 7, "def": 2, "xp": 55, "score": 180, "coins": 6,
+		"model": {"file": "Skeleton_Rogue", "height": 1.6, "eyes": Color("#7dff6a"),
+			"hue": 0.1, "sat": 0.6, "light": 0.65, "tint": Color("#4f6a52"), "tint_amount": 0.35},
+		"moves": [
+			{"name": "Puñalada", "power": 5, "weight": 3},
+			{"name": "Velo de sombras", "power": 0, "weight": 1, "effect": "lower_atk"},
+		],
+	},
+	"bruja": {
+		"name": "Bruja del Pantano", "type": "arcano", "hp": 65, "atk": 8, "def": 3, "xp": 220, "score": 1500, "coins": 20,
+		"boss": true,
+		"model": {"file": "Mage", "height": 2.2, "hide": ["Spellbook", "Spellbook_open", "1H_Wand"],
+			"hue": 0.3, "sat": 0.6, "light": 0.6, "tint": Color("#2f6a3a"), "tint_amount": 0.3},
+		"moves": [
+			{"name": "Maldición", "power": 6, "weight": 3, "anim": "cast"},
+			{"name": "Brebaje", "power": 0, "weight": 1, "effect": "heal", "anim": "raise"},
+			{"name": "Niebla", "power": 2, "weight": 1, "effect": "lower_atk", "anim": "cast"},
+		],
+	},
 }
 
 const TYPE_LABEL := {"humano": "Humano", "nomuerto": "No-muerto", "arcano": "Arcano"}
