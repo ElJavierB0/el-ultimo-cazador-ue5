@@ -7,6 +7,7 @@ const START_LIVES := 3
 ## Niveles disponibles en orden. Para agregar un nivel basta con sumar su script a esta lista.
 const LEVELS: Array[String] = [
 	"res://scripts/levels/level_forest.gd",
+	"res://scripts/levels/level_swamp.gd",
 ]
 
 var hunter: Hunter
