@@ -20,6 +20,9 @@ const TRACKS := {
 	"title": {"bpm": 72, "wave": "triangle",
 		"lead": "A4 - - . E5 - - .  D5 - C5 - B4 - - .  C5 - - . A4 - - .  B4 - G#4 - A4 - - .",
 		"bass": "A2 - - - - - - -  F2 - - - - - - -  C2 - - - - - - -  E2 - - - - - - -"},
+	"swamp": {"bpm": 84, "wave": "triangle",
+		"lead": "D4 - F4 - A4 - G4 .  F4 - E4 - D4 - - .  A#4 - A4 - G4 - F4 .  E4 - - . A4 - - .  D5 - C5 - A#4 - A4 .  G4 - A4 - A#4 - - .  A4 - G4 - F4 - E4 .  D4 - - - - - - .",
+		"bass": "D2 - - - A2 - - -  D2 - - - A2 - - -  A#1 - - - F2 - - -  A1 - - - E2 - - -  D2 - - - A2 - - -  G1 - - - D2 - - -  A1 - - - E2 - - -  D2 - - - - - - -"},
 }
 
 

@@ -257,7 +257,28 @@ func _test_level() -> void:
 	_case("N-22", "Recompensa: se desbloquea la cota de malla", Game.hunter.armor == 1)
 	_main._after_level()
 	await _frames(3)
-	_case("N-23", "Al terminar la beta se suma el bono por vidas", Game.score.summary().has("LIFE_BONUS"))
+	_case("N-23", "Al terminar el nivel 1 la partida avanza al nivel 2 (el bono por vidas va al final)", Game.level_index == 1 and not Game.score.summary().has("LIFE_BONUS"))
+
+	# Nivel 2: Pantano de Bruma
+	_section("Nivel 2 (integración)")
+	_main.start_level()
+	await _frames(5)
+	level = _main.current as LevelBase
+	await _seconds(0.6)
+	_case("S-01", "El Pantano de Bruma carga con jugador, puerta y HUD", level is LevelSwamp and level.player != null and level.door != null and level.hud != null)
+	level.player.invulnerable = 0.0
+	Game.lives = Game.START_LIVES
+	var swamp_lives := Game.lives
+	level.player.global_position = Vector3(19.5, 1.5, 0)
+	await _seconds(2.2)
+	_case("S-02", "Peligro: el agua del pantano quita una vida", Game.lives == swamp_lives - 1, str(Game.lives))
+	var witch := _find_enemy(level, "bruja")
+	_case("S-03", "La Bruja del Pantano es el guardián del nivel", witch is Guardian and witch.is_boss())
+	Game.hunter.full_heal()
+	Game.hunter.potions = 5
+	level.player.invulnerable = 0.0
+	result = await _fight(level, witch, _smart)
+	_case("S-04", "Guardián: vencer a la bruja abre la puerta", result == "win" and level.door.opened, result)
 
 	# Fin de la partida
 	Game.new_game()
