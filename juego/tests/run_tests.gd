@@ -11,6 +11,10 @@ var _main: Main
 
 func _ready() -> void:
 	seed(20261122)
+	# Las pruebas usan archivos propios para no tocar la partida ni el récord reales.
+	SaveSystem.save_path = "user://prueba_partida.json"
+	SaveSystem.record_path = "user://prueba_record.json"
+	_clean_save_files()
 	await get_tree().process_frame
 	_test_score()
 	_test_hunter()
@@ -18,10 +22,12 @@ func _ready() -> void:
 	_test_battle_rules()
 	_test_bestiary()
 	_test_lives()
+	_test_save()
 	Engine.time_scale = 8.0
 	Engine.physics_ticks_per_second = 480
 	Engine.max_physics_steps_per_frame = 64
 	await _test_level()
+	_clean_save_files()
 	print("\n%d pruebas correctas, %d fallidas" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
 
@@ -139,6 +145,53 @@ func _test_lives() -> void:
 	_case("V-03", "Al perder la última se acaba la partida", not Game.lose_life() and Game.lives == 0)
 	Game.new_game()
 	_case("V-04", "Una partida nueva reinicia todo", Game.lives == 3 and Game.score.total == 0 and Game.stats.deaths == 0)
+
+
+func _clean_save_files() -> void:
+	for path: String in [SaveSystem.save_path, SaveSystem.record_path]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+
+
+func _test_save() -> void:
+	_section("Guardado y récord")
+	Game.new_game()
+	Game.level_index = 0
+	Game.lives = 2
+	Game.score.total = 1234
+	Game.stats.enemies = 4
+	Game.hunter.coins = 37
+	Game.hunter.level = 3
+	Game.hunter.hp = 21
+	Game.hunter.armor = 1
+	var saved := SaveSystem.save_game()
+	Game.new_game()
+	var loaded := SaveSystem.load_game()
+	_case("G-01", "Guardar y cargar conserva nivel, vidas, puntaje, estadísticas y cazador",
+		saved and loaded and Game.level_index == 0 and Game.lives == 2 and Game.score.total == 1234
+		and Game.stats.enemies == 4 and Game.hunter.coins == 37 and Game.hunter.level == 3
+		and Game.hunter.hp == 21 and Game.hunter.armor == 1)
+
+	var file := FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)
+	file.store_string("{ esto no es json")
+	file.close()
+	Game.new_game()
+	_case("G-02", "Un archivo dañado se ignora y se empieza de cero",
+		not SaveSystem.has_save() and not SaveSystem.load_game() and Game.lives == 3 and Game.score.total == 0)
+	file = FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)
+	file.store_string('{"level_index": 99, "lives": 3, "score": 0}')
+	file.close()
+	_case("G-03", "Un archivo incompleto o con valores imposibles se ignora", not SaveSystem.has_save())
+
+	_case("G-04", "El récord sube con un puntaje mayor", SaveSystem.submit_record(500) and SaveSystem.get_record() == 500)
+	_case("G-05", "El récord no baja con un puntaje menor", not SaveSystem.submit_record(300) and SaveSystem.get_record() == 500)
+
+	Game.new_game()
+	SaveSystem.save_game()
+	Game.lives = 1
+	Game.lose_life()
+	_case("G-06", "Perder todas las vidas borra la partida", not SaveSystem.has_save())
+	Game.new_game()
 
 
 ## ---------- Integración: se juega el nivel 1 completo ----------
