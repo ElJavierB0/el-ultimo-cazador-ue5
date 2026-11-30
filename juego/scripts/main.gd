@@ -60,10 +60,15 @@ func show_title() -> void:
 	c.add_child(UiKit.centered("Plata para los muertos. Acero para los hombres.", 24, UiKit.TEXT))
 	c.add_child(UiKit.spacer(24))
 	var first := UiKit.button("Nueva partida", _new_game)
-	for b: Button in [first, UiKit.button("Cómo jugar", show_how_to), UiKit.button("Créditos", show_credits)]:
+	var buttons: Array[Button] = [first, UiKit.button("Cómo jugar", show_how_to), UiKit.button("Créditos", show_credits)]
+	if SaveSystem.has_save():
+		first = UiKit.button("Continuar", _continue_game)
+		buttons.push_front(first)
+	for b: Button in buttons:
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		c.add_child(b)
 	c.add_child(UiKit.spacer(12))
+	c.add_child(UiKit.centered("Récord: %d puntos" % SaveSystem.get_record(), 20, UiKit.GOLD))
 	c.add_child(UiKit.centered("Versión beta %s" % ProjectSettings.get_setting("application/config/version"), 16, UiKit.MUTED))
 	first.grab_focus()
 
@@ -145,6 +150,14 @@ func show_story(lines: Array, then: Callable, page := 0) -> void:
 	text.create_tween().tween_property(text, "modulate:a", 1.0, 0.7)
 
 
+## Retoma la partida guardada; si no se puede cargar, vuelve al título.
+func _continue_game() -> void:
+	if SaveSystem.load_game():
+		start_level()
+	else:
+		show_title()
+
+
 func start_level() -> void:
 	Game.hunter.full_heal()
 	_swap((load(Game.LEVELS[Game.level_index]) as GDScript).new())
@@ -184,9 +197,12 @@ func _after_level() -> void:
 	var story: Array = STORY_AFTER[Game.level_index]
 	if Game.has_next_level():
 		Game.level_index += 1
+		Game.save_progress()
 		show_story(story, start_level)
 	else:
 		Game.add_score("LIFE_BONUS", Game.lives * ScoreSystem.LIFE_BONUS)
+		SaveSystem.submit_record(Game.score.total)
+		SaveSystem.delete_save()
 		show_story(story, show_victory)
 
 
