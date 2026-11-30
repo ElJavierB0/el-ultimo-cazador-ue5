@@ -21,6 +21,7 @@ var stats := {}
 func _ready() -> void:
 	_setup_input()
 	new_game()
+	Events.bonfire_lit.connect(func(_bonfire: Bonfire) -> void: save_progress())
 
 
 func new_game() -> void:
@@ -45,7 +46,16 @@ func lose_life() -> bool:
 	stats.deaths += 1
 	add_score("LIFE_LOST")
 	Events.life_lost.emit(lives)
+	if lives == 0:
+		SaveSystem.submit_record(score.total)
+		SaveSystem.delete_save()
 	return lives > 0
+
+
+## Guarda la partida y, si corresponde, el récord.
+func save_progress() -> void:
+	SaveSystem.save_game()
+	SaveSystem.submit_record(score.total)
 
 
 func gain_life() -> void:
