@@ -41,6 +41,11 @@ Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 - **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga, controles y links de descarga. Se adapta a pantallas angostas.
 - **Ícono** de la app: [`juego/assets/icon.svg`](juego/assets/icon.svg).
 
+| | |
+|---|---|
+| ![](docs/img/final/web_carga.png) Página web mientras carga | ![](docs/img/final/creditos.png) Créditos con foto y nombre de cada integrante |
+| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/como_jugar.png) Cómo jugar |
+
 ---
 
 ## 🎮 Actividad 2: versión beta
