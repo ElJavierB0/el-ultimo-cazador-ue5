@@ -21,7 +21,7 @@ Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batalla
 
 ## 🎮 Actividad 2: versión beta
 
-La beta incluye el **nivel 1 completo** (Bosque de Velmora): exploración, dos enemigos, el guardián, trueque, puntaje, vidas y las pantallas de inicio a fin.
+La beta incluye **dos niveles completos**: el Bosque de Velmora y el Pantano de Bruma, cada uno con sus enemigos, su guardián, hogueras y trueque. También tiene puntaje, vidas, guardado de partida con récord y las pantallas de inicio a fin.
 
 | Elemento solicitado | Cómo se integra | Código |
 |---|---|---|
@@ -30,7 +30,7 @@ La beta incluye el **nivel 1 completo** (Bosque de Velmora): exploración, dos e
 | **Transacciones** | Trueque de monedas con validación, comprobante e historial | [`shop.gd`](juego/scripts/core/shop.gd), [`transaction.gd`](juego/scripts/core/transaction.gd) |
 | **Acciones** | Correr, saltar y seis acciones de batalla | [`player.gd`](juego/scripts/entities/player.gd), [`battle/actions/`](juego/scripts/battle/actions) |
 | **Colisiones** | Suelo, paredes, objetos, enemigos, vacíos y agua | [`entity.gd`](juego/scripts/entities/entity.gd), [`trigger.gd`](juego/scripts/items/trigger.gd) |
-| **Puntaje** | Cálculo por eventos con desglose por nivel | [`score_system.gd`](juego/scripts/core/score_system.gd) |
+| **Puntaje** | Cálculo por eventos con desglose por nivel y récord guardado | [`score_system.gd`](juego/scripts/core/score_system.gd), [`save_system.gd`](juego/scripts/core/save_system.gd) |
 | **Oportunidades (vidas)** | 3 vidas, puntos de control, reaparición y fin de la partida | [`game.gd`](juego/scripts/autoload/game.gd), [`bonfire.gd`](juego/scripts/items/bonfire.gd) |
 
 ### Capturas
@@ -40,6 +40,7 @@ La beta incluye el **nivel 1 completo** (Bosque de Velmora): exploración, dos e
 | ![](docs/img/beta/09_trueque.png) Transacción rechazada por falta de monedas | ![](docs/img/beta/05_batalla_menu.png) Menú de batalla |
 | ![](docs/img/beta/06_batalla_accion.png) Señal Ascua | ![](docs/img/beta/11_guardian_accion.png) Guardián del nivel |
 | ![](docs/img/beta/12_nivel_completado.png) Desglose del puntaje | ![](docs/img/beta/13_fin_beta.png) Fin de la beta |
+| ![](docs/img/beta/14_pantano_exploracion.png) Nivel 2: Pantano de Bruma | ![](docs/img/beta/15_pantano_guardian.png) Bruja del Pantano |
 
 ### Ejecutar
 1. Instalar [Godot 4.7](https://godotengine.org/download) (versión estándar).
@@ -49,7 +50,7 @@ La beta incluye el **nivel 1 completo** (Bosque de Velmora): exploración, dos e
 ```bash
 godot --headless --path juego --import                      # primera vez
 godot --path juego                                          # jugar
-godot --headless --path juego res://tests/tests.tscn        # 72 pruebas automáticas
+godot --headless --path juego res://tests/tests.tscn        # 82 pruebas automáticas
 ```
 
 ### Controles

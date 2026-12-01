@@ -2,11 +2,13 @@ extends Node
 ## Recorre el juego completo usando solo los controles (sin mover al jugador por código).
 ## Comprueba que el nivel se puede terminar y, con ventana, guarda capturas de cada momento.
 ## Uso: godot --path juego res://tools/playthrough.tscn -- --shots=/ruta/de/salida
+## Opciones: --seed=N, --speed=N y --level=N (0 = bosque, 1 = pantano; empieza con el cazador inicial).
 
 var _main: Main
 var _shots := ""
 var _index := 0
 var _seen := {}
+var _level := 0
 
 
 func _ready() -> void:
@@ -16,10 +18,18 @@ func _ready() -> void:
 			_shots = arg.trim_prefix("--shots=")
 		elif arg.begins_with("--seed="):
 			seed(int(arg.trim_prefix("--seed=")))
+		elif arg.begins_with("--level="):
+			_level = clampi(int(arg.trim_prefix("--level=")), 0, Game.LEVELS.size() - 1)
 		elif arg.begins_with("--speed="):
 			Engine.time_scale = float(arg.trim_prefix("--speed="))
 			Engine.physics_ticks_per_second = int(60 * Engine.time_scale)
 			Engine.max_physics_steps_per_frame = 64
+	# El recorrido no debe tocar la partida guardada ni el récord del jugador.
+	SaveSystem.save_path = "user://recorrido_partida.json"
+	SaveSystem.record_path = "user://recorrido_record.json"
+	for path: String in [SaveSystem.save_path, SaveSystem.record_path]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 	_main = Main.new()
 	add_child(_main)
 	await _seconds(2.5)
@@ -31,6 +41,7 @@ func _ready() -> void:
 	_main.show_story(Main.STORY_INTRO, _main.start_level)
 	await _seconds(1.2)
 	await _shot("prologo")
+	Game.level_index = _level
 	_main.start_level()
 	await _seconds(0.8)
 	var ok := await _walk(_main.current as LevelBase)
