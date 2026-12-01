@@ -405,6 +405,17 @@ func _test_keyboard() -> void:
 	await _frames(5)
 	_case("I-07", "Salir al título a media batalla no rompe el juego", _main.current != level)
 
+	_main.show_credits()
+	await _frames(5)
+	var photos := _main.current.find_children("*", "TextureRect", true, false).filter(
+		func(t: TextureRect) -> bool: return t.texture != null)
+	var texts := _main.current.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	var names_ok := Main.TEAM.all(func(m: Array) -> bool: return texts.has(m[1]))
+	_case("I-10", "Créditos: foto y nombre de cada integrante", photos.size() == Main.TEAM.size() and names_ok, str(photos.size()))
+	await _key(KEY_ENTER)
+	await _frames(5)
+	_case("I-11", "Enter en Créditos regresa al título", _main.current.find_children("*", "TextureRect", true, false).is_empty())
+
 
 func _wait_menu(battle: Battle) -> void:
 	for i in 4000:
