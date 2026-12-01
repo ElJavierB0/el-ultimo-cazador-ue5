@@ -8,6 +8,7 @@ Todos los cambios importantes de **El Último Cazador**. Las versiones siguen el
 - **Nivel 2: Pantano de Bruma**, con Esqueleto Errante, Asesino Óseo y la guardiana Bruja del Pantano, más su escenografía y su música (Guadalupe, #27).
 - **Guardado de partida y récord:** se guarda al encender una hoguera y al pasar de nivel; botón **Continuar** y récord en el título (Guadalupe, #28).
 - **Créditos con foto y nombre** de cada integrante.
+- **Empaque:** portada del juego, pantalla de arranque con la portada y página web propia con barra de carga y links de descarga. La herramienta `tools/keyart.gd` renderiza escenas del juego sin interfaz.
 - **Versión web publicada** en https://cazador.loopsoftware.com.mx, con despliegue automático desde la rama `web`.
 - Instrucciones de descarga e instalación para navegador, Windows y macOS en el README.
 - El recorrido automático acepta `--level` para probar cualquier nivel.

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>$GODOT_PROJECT_NAME</title>
+	<meta name="description" content="El Último Cazador: plataformas 2.5D con batallas por turnos en un mundo de fantasía oscura. Juega gratis en el navegador o descárgalo para Windows y macOS.">
+	<meta name="theme-color" content="#07080f">
+	<meta property="og:title" content="El Último Cazador">
+	<meta property="og:description" content="Plata para los muertos. Acero para los hombres. Juego hecho en Godot 4.">
+	<meta property="og:image" content="$GODOT_SPLASH">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+	<style>
+:root {
+	--ink: #07080f;
+	--gold: #d9b46a;
+	--text: #e9e4d6;
+	--muted: #a7a295;
+}
+
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	background: var(--ink);
+	color: var(--text);
+	font-family: Nunito, system-ui, sans-serif;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+/* Portada mientras carga: la imagen de arranque del juego (assets/splash.png) */
+#status {
+	position: fixed;
+	inset: 0;
+	background: var(--ink) url("$GODOT_SPLASH") center / cover no-repeat;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	visibility: hidden;
+	transition: opacity 0.6s ease;
+}
+
+#status::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(7, 8, 15, 0.92) 0%, rgba(7, 8, 15, 0) 38%);
+}
+
+#loader {
+	position: relative;
+	padding: 0 6vw 7vh;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px;
+	flex-wrap: wrap;
+}
+
+#progress-box {
+	flex: 1 1 380px;
+	max-width: 560px;
+}
+
+#status-label {
+	font-weight: 800;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	font-size: 14px;
+	color: var(--muted);
+	margin-bottom: 10px;
+}
+
+#status-label b {
+	color: var(--gold);
+}
+
+#bar {
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(233, 228, 214, 0.12);
+	border: 1px solid rgba(217, 180, 106, 0.35);
+	overflow: hidden;
+}
+
+#bar-fill {
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, #a8833f, var(--gold));
+	transition: width 0.2s ease;
+}
+
+#bar.indeterminate #bar-fill {
+	width: 30%;
+	animation: slide 1.2s ease-in-out infinite;
+}
+
+@keyframes slide {
+	from { transform: translateX(-100%); }
+	to { transform: translateX(340%); }
+}
+
+#hint {
+	margin-top: 12px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+#links {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+#links a {
+	padding: 10px 18px;
+	border: 1px solid rgba(217, 180, 106, 0.55);
+	border-radius: 8px;
+	background: rgba(11, 13, 20, 0.7);
+	color: var(--gold);
+	font-family: Cinzel, serif;
+	font-size: 14px;
+	text-decoration: none;
+	letter-spacing: 1px;
+}
+
+#links a:hover,
+#links a:focus-visible {
+	background: var(--gold);
+	color: var(--ink);
+}
+
+/* En pantallas angostas (celular vertical) la portada no cabe: se muestran los personajes y el título como texto */
+#mobile-title {
+	display: none;
+	position: relative;
+	margin: 0 6vw auto;
+	padding-top: 12vh;
+	font: 700 44px/1.05 Cinzel, serif;
+	color: var(--gold);
+	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-aspect-ratio: 1/1) {
+	#status {
+		background-position: 72% center;
+	}
+
+	#mobile-title {
+		display: block;
+	}
+}
+
+#status-notice {
+	display: none;
+	position: relative;
+	margin: 0 6vw 4vh;
+	padding: 16px 20px;
+	border-radius: 8px;
+	border: 1px solid #9b3943;
+	background: rgba(91, 57, 67, 0.92);
+	line-height: 1.4;
+}
+	</style>
+	$GODOT_HEAD_INCLUDE
+</head>
+<body>
+	<canvas id="canvas">Tu navegador no puede mostrar el juego.</canvas>
+	<noscript>Para jugar hay que activar JavaScript.</noscript>
+
+	<div id="status">
+		<div id="mobile-title">El Último<br>Cazador</div>
+		<div id="status-notice"></div>
+		<div id="loader">
+			<div id="progress-box">
+				<div id="status-label">Cargando el juego <b id="percent"></b></div>
+				<div id="bar" class="indeterminate"><div id="bar-fill"></div></div>
+				<div id="hint">Se juega con teclado: flechas o A D para moverse, Espacio para saltar y Enter en los menús.</div>
+			</div>
+			<nav id="links">
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest" target="_blank" rel="noopener">Descargar para Windows y macOS</a>
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5" target="_blank" rel="noopener">Código</a>
+			</nav>
+		</div>
+	</div>
+
+	<script src="$GODOT_URL"></script>
+	<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const status = document.getElementById('status');
+	const bar = document.getElementById('bar');
+	const fill = document.getElementById('bar-fill');
+	const percent = document.getElementById('percent');
+	const notice = document.getElementById('status-notice');
+	status.style.visibility = 'visible';
+
+	function fail(err) {
+		console.error(err);
+		const text = err instanceof Error ? err.message : String(err || 'Ocurrió un error desconocido.');
+		notice.textContent = 'No se pudo iniciar el juego: ' + text + ' Prueba con Chrome, Edge o Firefox actualizados, o descarga la versión para tu computadora.';
+		notice.style.display = 'block';
+		document.getElementById('progress-box').style.display = 'none';
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		fail(new Error('a tu navegador le falta: ' + missing.join(', ') + '.'));
+		return;
+	}
+
+	engine.startGame({
+		onProgress: function (current, total) {
+			if (current > 0 && total > 0) {
+				bar.classList.remove('indeterminate');
+				const p = Math.min(100, Math.round((current / total) * 100));
+				fill.style.width = p + '%';
+				percent.textContent = p + '%';
+			} else {
+				bar.classList.add('indeterminate');
+			}
+		},
+	}).then(function () {
+		status.style.opacity = '0';
+		setTimeout(function () { status.remove(); }, 650);
+	}, fail);
+}());
+	</script>
+</body>
+</html>
