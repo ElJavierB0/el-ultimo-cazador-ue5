@@ -8,6 +8,8 @@ Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batalla
 
 | | |
 |---|---|
+| 🌐 **Jugar en el navegador** | https://cazador.loopsoftware.com.mx |
+| ⬇️ **Descargas (Windows y macOS)** | https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest |
 | 📦 **Repositorio** | https://github.com/ElJavierB0/el-ultimo-cazador-ue5 |
 | 📋 **Proyecto (tarjetas)** | https://github.com/users/ElJavierB0/projects/3 |
 | 🎮 **Caso práctico (prototipo jugable)** | https://ultimo.loopsoftware.com.mx · [código](https://github.com/ElJavierB0/el-ultimo-cazador) |
@@ -16,6 +18,22 @@ Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batalla
 | 🖥️ **Act 1 · Documento técnico** | [docs/Documento-Tecnico-Hardware-Software.docx](docs/Documento-Tecnico-Hardware-Software.docx) |
 
 > **Creación de Videojuegos.** Act 1, parte 2: planeación en equipo. **Act 2: beta del videojuego con POO.** Act 3: liberación y distribución.
+
+---
+
+## ⬇️ Descargar, instalar y jugar
+
+No hace falta instalar Godot para jugar. Elige una opción:
+
+| Opción | Pasos |
+|---|---|
+| 🌐 **Navegador** (Chrome, Edge, Firefox o Safari recientes) | 1. Abrir https://cazador.loopsoftware.com.mx · 2. Esperar a que cargue (unos 15 MB la primera vez) · 3. Hacer clic en el juego para activar el sonido |
+| 🪟 **Windows 10 / 11 (64 bits)** | 1. En [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest) descargar `ElUltimoCazador-Windows.exe` · 2. Abrirlo con doble clic: no se instala, es un solo archivo · 3. Si aparece «Windows protegió su PC», elegir **Más información → Ejecutar de todas formas** (el juego no está firmado digitalmente) |
+| 🍎 **macOS 11 o posterior** (Intel o Apple Silicon) | 1. En [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest) descargar `ElUltimoCazador-macOS.zip` · 2. Abrir el `.zip` y mover **El Último Cazador** a **Aplicaciones** · 3. La primera vez: clic derecho sobre la app → **Abrir** → **Abrir** (no está firmada por Apple). Si macOS no deja abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir de todas formas** |
+
+**Requisitos mínimos:** procesador de 4 núcleos, 4 GB de RAM y una gráfica compatible con Vulkan, Metal o DirectX 12 (en el navegador, WebGL 2). El avance se guarda solo al encender cada hoguera; desde el título, **Continuar** retoma la partida.
+
+Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -50,7 +68,7 @@ La beta incluye **dos niveles completos**: el Bosque de Velmora y el Pantano de 
 ```bash
 godot --headless --path juego --import                      # primera vez
 godot --path juego                                          # jugar
-godot --headless --path juego res://tests/tests.tscn        # 82 pruebas automáticas
+godot --headless --path juego res://tests/tests.tscn        # 84 pruebas automáticas
 ```
 
 ### Controles
