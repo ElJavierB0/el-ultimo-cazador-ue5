@@ -1,0 +1,21 @@
+# El Último Cazador · versión web (Godot 4, exportación sin hilos)
+
+# Tipos de archivo que necesita el juego
+AddType application/wasm .wasm
+AddType application/octet-stream .pck
+
+# Comprimir al enviar: el .wasm pesa ~40 MB y comprimido baja a ~10 MB
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE application/wasm application/octet-stream application/javascript text/html
+</IfModule>
+
+# El juego cambia con cada despliegue: siempre pedir el index nuevo,
+# y guardar en caché lo pesado una hora
+<IfModule mod_headers.c>
+	<FilesMatch "\.(html)$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+	<FilesMatch "\.(wasm|pck|js|png)$">
+		Header set Cache-Control "public, max-age=3600"
+	</FilesMatch>
+</IfModule>
