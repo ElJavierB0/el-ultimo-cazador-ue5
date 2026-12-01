@@ -121,6 +121,20 @@ static func screen(parent: Node, dim := 0.0) -> VBoxContainer:
 	return column
 
 
+## Foto recortada en círculo con borde dorado.
+static func photo(path: String, size := 130) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = load(path)
+	t.custom_minimum_size = Vector2(size, size)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/circle_mask.gdshader")
+	mat.set_shader_parameter("border_color", GOLD)
+	t.material = mat
+	return t
+
+
 static func spacer(height := 12) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(0, height)

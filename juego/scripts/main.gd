@@ -24,6 +24,12 @@ const STORY_AFTER := [
 	],
 ]
 
+## Integrantes del equipo para los créditos: foto, nombre y rol.
+const TEAM := [
+	["res://assets/credits/javier.png", "Javier Antonio Romo Bernal", "Programación, animación y efectos"],
+	["res://assets/credits/guadalupe.png", "Guadalupe Amavizca Quintero", "Arte, niveles, audio y documentación"],
+]
+
 var current: Node
 
 
@@ -69,7 +75,7 @@ func show_title() -> void:
 		c.add_child(b)
 	c.add_child(UiKit.spacer(12))
 	c.add_child(UiKit.centered("Récord: %d puntos" % SaveSystem.get_record(), 20, UiKit.GOLD))
-	c.add_child(UiKit.centered("Versión beta %s" % ProjectSettings.get_setting("application/config/version"), 16, UiKit.MUTED))
+	c.add_child(UiKit.centered("Versión %s" % ProjectSettings.get_setting("application/config/version"), 16, UiKit.MUTED))
 	first.grab_focus()
 
 
@@ -108,16 +114,41 @@ func show_how_to() -> void:
 func show_credits() -> void:
 	var c := _screen(0.75, true)
 	c.add_child(UiKit.centered("Créditos", 48, UiKit.GOLD, true))
+	# El equipo, con foto y nombre.
+	var team := HBoxContainer.new()
+	team.alignment = BoxContainer.ALIGNMENT_CENTER
+	team.add_theme_constant_override("separation", 60)
+	for member: Array in TEAM:
+		var card := VBoxContainer.new()
+		card.custom_minimum_size = Vector2(340, 0)
+		card.add_theme_constant_override("separation", 6)
+		var photo := UiKit.photo(member[0])
+		photo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		card.add_child(photo)
+		card.add_child(UiKit.centered(member[1], 22))
+		card.add_child(UiKit.centered(member[2], 16, UiKit.MUTED))
+		team.add_child(card)
+	c.add_child(team)
+	c.add_child(UiKit.spacer(8))
+	# Recursos de terceros y materia, en dos columnas.
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 40)
+	grid.add_theme_constant_override("v_separation", 10)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for pair: Array in [
-		["Programación, animación y efectos", "Javier Antonio Romo Bernal"],
-		["Arte, niveles, audio y documentación", "Guadalupe Amavizca Quintero"],
 		["Modelos 3D y animaciones", "KayKit · Kay Lousberg (CC0)"],
 		["Tipografías", "Cinzel y Nunito (SIL Open Font License)"],
 		["Motor", "Godot Engine 4 (licencia MIT)"],
-		["Materia", "Creación de Videojuegos · Universidad Tecnológica de Hermosillo"],
+		["Materia", "Creación de Videojuegos · UT Hermosillo"],
 	]:
-		c.add_child(UiKit.centered(pair[0], 17, UiKit.MUTED))
-		c.add_child(UiKit.centered(pair[1], 22))
+		var cell := VBoxContainer.new()
+		cell.custom_minimum_size = Vector2(420, 0)
+		cell.add_theme_constant_override("separation", 0)
+		cell.add_child(UiKit.centered(pair[0], 16, UiKit.MUTED))
+		cell.add_child(UiKit.centered(pair[1], 20))
+		grid.add_child(cell)
+	c.add_child(grid)
 	c.add_child(UiKit.spacer(6))
 	_back_button(c)
 
