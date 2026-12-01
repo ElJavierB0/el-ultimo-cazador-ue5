@@ -4,7 +4,7 @@
 
 Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batallas por turnos**, ambientado en un mundo de fantasía oscura y desarrollado en equipo con el motor gráfico **Godot 4**. Versión actual: **0.2.0-beta**.
 
-![Pantalla de título de la beta](docs/img/beta/01_titulo.png)
+![Portada de El Último Cazador](docs/img/final/portada.png)
 
 | | |
 |---|---|
@@ -34,6 +34,17 @@ No hace falta instalar Godot para jugar. Elige una opción:
 **Requisitos mínimos:** procesador de 4 núcleos, 4 GB de RAM y una gráfica compatible con Vulkan, Metal o DirectX 12 (en el navegador, WebGL 2). El avance se guarda solo al encender cada hoguera; desde el título, **Continuar** retoma la partida.
 
 Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
+
+### Empaque
+- **Portada** ([`docs/img/final/portada.png`](docs/img/final/portada.png)): escena del propio juego, renderizada sin interfaz con [`juego/tools/keyart.gd`](juego/tools/keyart.gd), más el título y los créditos.
+- **Pantalla de arranque:** la misma portada aparece al abrir el juego en Windows y macOS mientras carga.
+- **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga, controles y links de descarga. Se adapta a pantallas angostas.
+- **Ícono** de la app: [`juego/assets/icon.svg`](juego/assets/icon.svg).
+
+| | |
+|---|---|
+| ![](docs/img/final/web_carga.png) Página web mientras carga | ![](docs/img/final/creditos.png) Créditos con foto y nombre de cada integrante |
+| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/como_jugar.png) Cómo jugar |
 
 ---
 
