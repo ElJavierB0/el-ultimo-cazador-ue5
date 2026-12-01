@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>El Último Cazador</title>
-		<style>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>El Último Cazador</title>
+	<meta name="description" content="El Último Cazador: plataformas 2.5D con batallas por turnos en un mundo de fantasía oscura. Juega gratis en el navegador o descárgalo para Windows y macOS.">
+	<meta name="theme-color" content="#07080f">
+	<meta property="og:title" content="El Último Cazador">
+	<meta property="og:description" content="Plata para los muertos. Acero para los hombres. Juego hecho en Godot 4.">
+	<meta property="og:image" content="index.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+	<style>
+:root {
+	--ink: #07080f;
+	--gold: #d9b46a;
+	--text: #e9e4d6;
+	--muted: #a7a295;
+}
+
 html, body, #canvas {
 	margin: 0;
 	padding: 0;
@@ -12,8 +27,9 @@ html, body, #canvas {
 }
 
 body {
-	color: white;
-	background-color: black;
+	background: var(--ink);
+	color: var(--text);
+	font-family: Nunito, system-ui, sans-serif;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -26,195 +42,209 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
+/* Portada mientras carga: la imagen de arranque del juego (assets/splash.png) */
 #status {
-	background-color: #08080d;
+	position: fixed;
+	inset: 0;
+	background: var(--ink) url("index.png") center / cover no-repeat;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+	justify-content: flex-end;
 	visibility: hidden;
+	transition: opacity 0.6s ease;
 }
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+#status::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(7, 8, 15, 0.92) 0%, rgba(7, 8, 15, 0) 38%);
 }
 
-#status-splash.show-image--false {
-	display: none;
+#loader {
+	position: relative;
+	padding: 0 6vw 7vh;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px;
+	flex-wrap: wrap;
 }
 
-#status-splash.fullsize--true {
+#progress-box {
+	flex: 1 1 380px;
+	max-width: 560px;
+}
+
+#status-label {
+	font-weight: 800;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	font-size: 14px;
+	color: var(--muted);
+	margin-bottom: 10px;
+}
+
+#status-label b {
+	color: var(--gold);
+}
+
+#bar {
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(233, 228, 214, 0.12);
+	border: 1px solid rgba(217, 180, 106, 0.35);
+	overflow: hidden;
+}
+
+#bar-fill {
 	height: 100%;
-	width: 100%;
-	object-fit: contain;
+	width: 0%;
+	background: linear-gradient(90deg, #a8833f, var(--gold));
+	transition: width 0.2s ease;
 }
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+#bar.indeterminate #bar-fill {
+	width: 30%;
+	animation: slide 1.2s ease-in-out infinite;
 }
 
-#status-progress, #status-notice {
+@keyframes slide {
+	from { transform: translateX(-100%); }
+	to { transform: translateX(340%); }
+}
+
+#hint {
+	margin-top: 12px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+#links {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+#links a {
+	padding: 10px 18px;
+	border: 1px solid rgba(217, 180, 106, 0.55);
+	border-radius: 8px;
+	background: rgba(11, 13, 20, 0.7);
+	color: var(--gold);
+	font-family: Cinzel, serif;
+	font-size: 14px;
+	text-decoration: none;
+	letter-spacing: 1px;
+}
+
+#links a:hover,
+#links a:focus-visible {
+	background: var(--gold);
+	color: var(--ink);
+}
+
+/* En pantallas angostas (celular vertical) la portada no cabe: se muestran los personajes y el título como texto */
+#mobile-title {
 	display: none;
+	position: relative;
+	margin: 0 6vw auto;
+	padding-top: 12vh;
+	font: 700 44px/1.05 Cinzel, serif;
+	color: var(--gold);
+	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
 }
 
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+@media (max-aspect-ratio: 1/1) {
+	#status {
+		background-position: 72% center;
+	}
+
+	#mobile-title {
+		display: block;
+	}
 }
 
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
+	display: none;
+	position: relative;
+	margin: 0 6vw 4vh;
+	padding: 16px 20px;
+	border-radius: 8px;
 	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
+	background: rgba(91, 57, 67, 0.92);
+	line-height: 1.4;
 }
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+	</style>
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
+</head>
+<body>
+	<canvas id="canvas">Tu navegador no puede mostrar el juego.</canvas>
+	<noscript>Para jugar hay que activar JavaScript.</noscript>
 
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+	<div id="status">
+		<div id="mobile-title">El Último<br>Cazador</div>
+		<div id="status-notice"></div>
+		<div id="loader">
+			<div id="progress-box">
+				<div id="status-label">Cargando el juego <b id="percent"></b></div>
+				<div id="bar" class="indeterminate"><div id="bar-fill"></div></div>
+				<div id="hint">Se juega con teclado: flechas o A D para moverse, Espacio para saltar y Enter en los menús.</div>
+			</div>
+			<nav id="links">
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest" target="_blank" rel="noopener">Descargar para Windows y macOS</a>
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5" target="_blank" rel="noopener">Código</a>
+			</nav>
 		</div>
+	</div>
 
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4794520,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	<script src="index.js"></script>
+	<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7563208,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+	const status = document.getElementById('status');
+	const bar = document.getElementById('bar');
+	const fill = document.getElementById('bar-fill');
+	const percent = document.getElementById('percent');
+	const notice = document.getElementById('status-notice');
+	status.style.visibility = 'visible';
 
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
+	function fail(err) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
+		const text = err instanceof Error ? err.message : String(err || 'Ocurrió un error desconocido.');
+		notice.textContent = 'No se pudo iniciar el juego: ' + text + ' Prueba con Chrome, Edge o Firefox actualizados, o descarga la versión para tu computadora.';
+		notice.style.display = 'block';
+		document.getElementById('progress-box').style.display = 'none';
 	}
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+		fail(new Error('a tu navegador le falta: ' + missing.join(', ') + '.'));
+		return;
 	}
+
+	engine.startGame({
+		onProgress: function (current, total) {
+			if (current > 0 && total > 0) {
+				bar.classList.remove('indeterminate');
+				const p = Math.min(100, Math.round((current / total) * 100));
+				fill.style.width = p + '%';
+				percent.textContent = p + '%';
+			} else {
+				bar.classList.add('indeterminate');
+			}
+		},
+	}).then(function () {
+		status.style.opacity = '0';
+		setTimeout(function () { status.remove(); }, 650);
+	}, fail);
 }());
-		</script>
-	</body>
+	</script>
+</body>
 </html>
 
