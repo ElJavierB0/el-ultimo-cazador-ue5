@@ -2,7 +2,7 @@
 
 > *Plata para los muertos. Acero para los hombres.*
 
-Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batallas por turnos**, ambientado en un mundo de fantasía oscura y desarrollado en equipo con el motor gráfico **Godot 4**. Versión actual: **0.2.0-beta**.
+Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batallas por turnos**, ambientado en un mundo de fantasía oscura y desarrollado en equipo con el motor gráfico **Godot 4**. Versión actual: **1.0.0**, con los tres niveles de la historia.
 
 ![Portada de El Último Cazador](docs/img/final/portada.png)
 
@@ -13,11 +13,12 @@ Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batalla
 | 📦 **Repositorio** | https://github.com/ElJavierB0/el-ultimo-cazador-ue5 |
 | 📋 **Proyecto (tarjetas)** | https://github.com/users/ElJavierB0/projects/3 |
 | 🎮 **Caso práctico (prototipo jugable)** | https://ultimo.loopsoftware.com.mx · [código](https://github.com/ElJavierB0/el-ultimo-cazador) |
+| 🚀 **Act 3 · Portafolio de evidencias** (liberación y distribución) | [docs/Act3-Portafolio-de-Evidencias.docx](docs/Act3-Portafolio-de-Evidencias.docx) |
 | 📘 **Act 2 · Portafolio de evidencias** (beta, manual y reporte de pruebas) | [docs/Act2-Portafolio-de-Evidencias.docx](docs/Act2-Portafolio-de-Evidencias.docx) |
 | 📄 **Act 1 · GDD** | [docs/GDD-El-Ultimo-Cazador-UE5.docx](docs/GDD-El-Ultimo-Cazador-UE5.docx) |
 | 🖥️ **Act 1 · Documento técnico** | [docs/Documento-Tecnico-Hardware-Software.docx](docs/Documento-Tecnico-Hardware-Software.docx) |
 
-> **Creación de Videojuegos.** Act 1, parte 2: planeación en equipo. **Act 2: beta del videojuego con POO.** Act 3: liberación y distribución.
+> **Creación de Videojuegos.** Act 1, parte 2: planeación en equipo. Act 2: beta del videojuego con POO. **Act 3: liberación y distribución.**
 
 ---
 
@@ -40,11 +41,20 @@ Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 - **Pantalla de arranque:** la misma portada aparece al abrir el juego en Windows y macOS mientras carga.
 - **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga, controles y links de descarga. Se adapta a pantallas angostas.
 - **Ícono** de la app: [`juego/assets/icon.svg`](juego/assets/icon.svg).
+- **Portada alternativa** del Castillo de Ceniza, de Guadalupe ([`docs/img/final/portada_castillo.png`](docs/img/final/portada_castillo.png)).
 
 | | |
 |---|---|
 | ![](docs/img/final/web_carga.png) Página web mientras carga | ![](docs/img/final/creditos.png) Créditos con foto y nombre de cada integrante |
-| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/como_jugar.png) Cómo jugar |
+| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/portada_castillo.png) Portada alternativa |
+
+### Escenas de la versión final
+| | |
+|---|---|
+| ![](docs/img/beta/07_exploracion.png) Nivel 1: Bosque de Velmora | ![](docs/img/beta/11_guardian_accion.png) Caballero Caído, guardián del bosque |
+| ![](docs/img/beta/14_pantano_exploracion.png) Nivel 2: Pantano de Bruma | ![](docs/img/beta/15_pantano_guardian.png) Bruja del Pantano |
+| ![](docs/img/final/castillo_exploracion.png) Nivel 3: Castillo de Ceniza | ![](docs/img/final/castillo_guardian.png) Señor de la Ceniza, jefe final |
+| ![](docs/img/beta/09_trueque.png) Trueque en la hoguera | ![](docs/img/final/victoria.png) Victoria |
 
 ---
 
@@ -79,7 +89,7 @@ La beta incluye **dos niveles completos**: el Bosque de Velmora y el Pantano de 
 ```bash
 godot --headless --path juego --import                      # primera vez
 godot --path juego                                          # jugar
-godot --headless --path juego res://tests/tests.tscn        # 84 pruebas automáticas
+godot --headless --path juego res://tests/tests.tscn        # 90 pruebas automáticas
 ```
 
 ### Controles
@@ -170,7 +180,7 @@ El diseño del juego (historia, personajes, mecánicas, niveles y puntaje) no ca
 | Elemento | Descripción |
 |---|---|
 | **Motor** | Godot 4.7 (planeado originalmente en Unreal Engine 5) |
-| **Plataforma** | PC (Windows y macOS), distribución en itch.io |
+| **Plataforma** | Navegador (cazador.loopsoftware.com.mx), Windows y macOS (Releases de GitHub) |
 | **Género** | Plataformas de acción 2.5D + RPG por turnos |
 | **Público objetivo** | 13 años en adelante (ESRB T), jugadores de PC que disfrutan los indie de fantasía oscura |
 | **Duración** | 45 a 60 minutos · 1 jugador |
@@ -226,7 +236,7 @@ Monedas, pociones, hogueras, puerta sellada del guardián y medallón (detecta e
 El guion completo (prólogo, diálogos de batalla, escenas entre niveles y epílogo) está en el GDD, sección 12.
 
 ### Música y efectos de audio
-- **Música original por nivel** (en la beta: título, bosque, batalla y jefe), sintetizada por código a partir de partituras propias.
+- **Música original** (título, bosque, pantano, castillo, batalla y jefe), sintetizada por código a partir de partituras propias.
 - **Efectos:** salto, moneda, poción, hoguera, cortes de acero y plata, fuego, escudo, golpes, victoria, derrota, menú y medallón.
 
 ### Score (cálculo sobre los eventos)
@@ -254,7 +264,7 @@ puntaje = Σ(puntos de eventos) + Σ(bonos de tiempo) + vidas × 1000
 | 1. Planeación (Act 1) | GDD, documento técnico, README y tablero | Ambos |
 | 2. Preproducción | Concept art con IA, proyecto base en Godot, mapa del nivel 1 | Guadalupe: arte · Javier: proyecto |
 | 3. Producción | Personajes, animaciones, niveles, batalla, interfaz, música y efectos | Ambos |
-| 4. Pruebas y liberación | Pruebas beta, balance, empaquetado para PC y publicación en itch.io | Ambos |
+| 4. Pruebas y liberación | Pruebas beta, balance, empaque, publicación web y Release para Windows y macOS | Ambos |
 
 ### Quién va a trabajar en qué
 | Área | Javier | Guadalupe |
@@ -274,7 +284,7 @@ puntaje = Σ(puntos de eventos) + Σ(bonos de tiempo) + vidas × 1000
 - **Tablero:** Pendiente → En progreso → En revisión → Hecho, con campos **Responsable** y **Fase**, e issues de programación y de **elaboración artística**.
 
 ### Arte
-La beta usa modelos KayKit (CC0) recoloreados con un shader propio. El arte propio sigue planeado así: concept art (IA de imágenes) → modelo base (IA de imagen a 3D) → limpieza en Blender → rig y animación con Mixamo → importación al motor. Cada asset generado tiene su tarjeta en el tablero con la herramienta usada y su licencia.
+La versión final usa modelos y animaciones KayKit (CC0) recoloreados con un shader propio de paletas ([`palette.gdshader`](juego/shaders/palette.gdshader)), una paleta distinta por enemigo y por vestimenta. El arte propio con IA que se planeó en la Act 1 (concept art, modelos y rigging) quedó fuera del alcance de la entrega.
 
 ---
 
