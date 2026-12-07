@@ -101,7 +101,7 @@ body {
 	height: 100%;
 	width: 0%;
 	background: linear-gradient(90deg, #a8833f, var(--gold));
-	transition: width 0.2s ease;
+	/* Sin transición: mientras Godot arranca, el navegador no la avanza y la barra se quedaba a medias */
 }
 
 #bar.indeterminate #bar-fill {
@@ -118,6 +118,29 @@ body {
 	margin-top: 12px;
 	font-size: 14px;
 	color: var(--muted);
+}
+
+#play {
+	margin-top: 18px;
+	padding: 14px 56px;
+	border: 2px solid #fff;
+	border-radius: 8px;
+	background: var(--gold);
+	color: var(--ink);
+	font: 700 20px Cinzel, serif;
+	letter-spacing: 2px;
+	cursor: pointer;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+#play[hidden] {
+	display: none;
+}
+
+#play:hover,
+#play:focus-visible {
+	background: #e8c886;
+	outline: none;
 }
 
 #links {
@@ -189,12 +212,16 @@ body {
 		<div id="status-notice"></div>
 		<div id="loader">
 			<div id="progress-box">
-				<div id="status-label">Cargando el juego <b id="percent"></b></div>
+				<div id="status-label"><span id="label-text">Cargando el juego</span> <b id="percent"></b></div>
 				<div id="bar" class="indeterminate"><div id="bar-fill"></div></div>
 				<div id="hint">Se juega con teclado: flechas o A D para moverse, Espacio para saltar y Enter en los menús.</div>
+				<button id="play" type="button" hidden>Jugar</button>
 			</div>
 			<nav id="links">
-				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest" target="_blank" rel="noopener">Descargar para Windows y macOS</a>
+				<!-- Descarga directa del archivo del último Release, sin salir de la página -->
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest/download/ElUltimoCazador-Windows.exe" download>⬇ Windows</a>
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest/download/ElUltimoCazador-macOS.zip" download>⬇ macOS</a>
+				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest" target="_blank" rel="noopener">Todas las versiones</a>
 				<a href="https://github.com/ElJavierB0/el-ultimo-cazador-ue5" target="_blank" rel="noopener">Código</a>
 			</nav>
 		</div>
@@ -228,21 +255,50 @@ const engine = new Engine(GODOT_CONFIG);
 		return;
 	}
 
+	const label = document.getElementById('label-text');
+	const play = document.getElementById('play');
+	let downloaded = false;
+
+	// Barra con porcentaje: se quita la animación de "cargando" para que no quede desplazada.
+	function setBar(p) {
+		bar.classList.remove('indeterminate');
+		fill.style.animation = 'none';
+		fill.style.transform = 'none';
+		fill.style.width = p + '%';
+	}
+
 	engine.startGame({
 		onProgress: function (current, total) {
 			if (current > 0 && total > 0) {
-				bar.classList.remove('indeterminate');
 				const p = Math.min(100, Math.round((current / total) * 100));
-				fill.style.width = p + '%';
+				setBar(p);
 				percent.textContent = p + '%';
-			} else {
+				if (p >= 100) {
+					downloaded = true;
+					label.textContent = 'Preparando el juego';
+					percent.textContent = '';
+				}
+			} else if (!downloaded) {
+				// Godot avisa sin total mientras arranca: después de descargar todo, la barra se queda llena.
+				fill.style.animation = '';
+				fill.style.transform = '';
 				bar.classList.add('indeterminate');
 			}
 		},
 	}).then(function () {
+		// No entra solo al juego: espera a que la persona elija Jugar (o use los enlaces de descarga).
+		setBar(100);
+		label.textContent = 'Listo para jugar';
+		percent.textContent = '';
+		play.hidden = false;
+		play.focus();
+	}, fail);
+
+	play.addEventListener('click', function () {
 		status.style.opacity = '0';
 		setTimeout(function () { status.remove(); }, 650);
-	}, fail);
+		document.getElementById('canvas').focus();
+	});
 }());
 	</script>
 </body>
