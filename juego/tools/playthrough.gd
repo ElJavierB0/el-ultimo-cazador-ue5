@@ -2,13 +2,15 @@ extends Node
 ## Recorre el juego completo usando solo los controles (sin mover al jugador por código).
 ## Comprueba que el nivel se puede terminar y, con ventana, guarda capturas de cada momento.
 ## Uso: godot --path juego res://tools/playthrough.tscn -- --shots=/ruta/de/salida
-## Opciones: --seed=N, --speed=N y --level=N (0 = bosque, 1 = pantano; empieza con el cazador inicial).
+## Opciones: --seed=N, --speed=N, --level=N (0 = bosque, 1 = pantano, 2 = castillo; empieza con el cazador inicial)
+## y --all (juega desde --level hasta el final con el mismo cazador, como una partida real).
 
 var _main: Main
 var _shots := ""
 var _index := 0
 var _seen := {}
 var _level := 0
+var _all := false
 
 
 func _ready() -> void:
@@ -18,6 +20,8 @@ func _ready() -> void:
 			_shots = arg.trim_prefix("--shots=")
 		elif arg.begins_with("--seed="):
 			seed(int(arg.trim_prefix("--seed=")))
+		elif arg == "--all":
+			_all = true
 		elif arg.begins_with("--level="):
 			_level = clampi(int(arg.trim_prefix("--level=")), 0, Game.LEVELS.size() - 1)
 		elif arg.begins_with("--speed="):
@@ -45,6 +49,14 @@ func _ready() -> void:
 	_main.start_level()
 	await _seconds(0.8)
 	var ok := await _walk(_main.current as LevelBase)
+	# Con --all sigue al siguiente nivel con el mismo cazador (experiencia, vestimenta y objetos), como en una partida real.
+	while _all and ok and Game.lives > 0 and Game.has_next_level():
+		print("NIVEL %d terminado · vidas %d · puntos %d · nivel del cazador %d" % [Game.level_index + 1, Game.lives, Game.score.total, Game.hunter.level])
+		_main._after_level()
+		await _seconds(0.5)
+		_main.start_level()
+		await _seconds(0.8)
+		ok = await _walk(_main.current as LevelBase)
 	ok = ok and Game.lives > 0
 	print("RECORRIDO %s · vidas %d · puntos %d · enemigos %d · batallas %d · nivel %d · PV %d/%d" % [
 		"COMPLETO" if ok else "INCOMPLETO", Game.lives, Game.score.total, Game.stats.enemies, Game.stats.battles,
