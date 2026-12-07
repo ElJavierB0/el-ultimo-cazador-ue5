@@ -29,8 +29,8 @@ No hace falta instalar Godot para jugar. Elige una opción:
 | Opción | Pasos |
 |---|---|
 | 🌐 **Navegador** (Chrome, Edge, Firefox o Safari recientes) | 1. Abrir https://cazador.loopsoftware.com.mx · 2. Esperar a que cargue (unos 15 MB la primera vez) · 3. Hacer clic en el juego para activar el sonido |
-| 🪟 **Windows 10 / 11 (64 bits)** | 1. En [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest) descargar `ElUltimoCazador-Windows.exe` · 2. Abrirlo con doble clic: no se instala, es un solo archivo · 3. Si aparece «Windows protegió su PC», elegir **Más información → Ejecutar de todas formas** (el juego no está firmado digitalmente) |
-| 🍎 **macOS 11 o posterior** (Intel o Apple Silicon) | 1. En [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest) descargar `ElUltimoCazador-macOS.zip` · 2. Abrir el `.zip` y mover **El Último Cazador** a **Aplicaciones** · 3. La primera vez: clic derecho sobre la app → **Abrir** → **Abrir** (no está firmada por Apple). Si macOS no deja abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir de todas formas** |
+| 🪟 **Windows 10 / 11 (64 bits)** | 1. Descargar [`ElUltimoCazador-Windows.exe`](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest/download/ElUltimoCazador-Windows.exe) (también con el botón **⬇ Windows** de la página del juego o desde [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest)) · 2. Abrirlo con doble clic: no se instala, es un solo archivo · 3. Si aparece «Windows protegió su PC», elegir **Más información → Ejecutar de todas formas** (el juego no está firmado digitalmente) |
+| 🍎 **macOS 11 o posterior** (Intel o Apple Silicon) | 1. Descargar [`ElUltimoCazador-macOS.zip`](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest/download/ElUltimoCazador-macOS.zip) (también con el botón **⬇ macOS** de la página del juego o desde [Releases](https://github.com/ElJavierB0/el-ultimo-cazador-ue5/releases/latest)) · 2. Abrir el `.zip` y mover **El Último Cazador** a **Aplicaciones** · 3. La primera vez: clic derecho sobre la app → **Abrir** → **Abrir** (no está firmada por Apple). Si macOS no deja abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir de todas formas** |
 
 **Requisitos mínimos:** procesador de 4 núcleos, 4 GB de RAM y una gráfica compatible con Vulkan, Metal o DirectX 12 (en el navegador, WebGL 2). El avance se guarda solo al encender cada hoguera; desde el título, **Continuar** retoma la partida.
 
@@ -39,7 +39,7 @@ Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 ### Empaque
 - **Portada** ([`docs/img/final/portada.png`](docs/img/final/portada.png)): escena del propio juego, renderizada sin interfaz con [`juego/tools/keyart.gd`](juego/tools/keyart.gd), más el título y los créditos.
 - **Pantalla de arranque:** la misma portada aparece al abrir el juego en Windows y macOS mientras carga.
-- **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga, controles y links de descarga. Se adapta a pantallas angostas.
+- **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga y controles. Al terminar de cargar muestra **Jugar** y no entra sola al juego. Tiene botones para descargar directo la versión de Windows o macOS, o ir a todas las versiones. Se adapta a pantallas angostas.
 - **Ícono** de la app: [`juego/assets/icon.svg`](juego/assets/icon.svg).
 - **Portada alternativa** del Castillo de Ceniza, de Guadalupe ([`docs/img/final/portada_castillo.png`](docs/img/final/portada_castillo.png)).
 
