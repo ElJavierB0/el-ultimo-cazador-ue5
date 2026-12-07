@@ -2,27 +2,28 @@
 
 Todos los cambios importantes de **El Último Cazador**. Las versiones siguen el formato `mayor.menor.parche`.
 
-## [Sin publicar] · rumbo a la 1.0.0 (Act 3)
+## [1.0.0] · 7 de diciembre de 2026 (Act 3)
+
+Versión final: la historia completa, del Bosque de Velmora a la derrota del Señor de la Ceniza.
 
 ### Agregado
+- **Nivel 3: Castillo de Ceniza**, con el Hechicero Esquelético y el jefe final, el Señor de la Ceniza, más su escenografía, su música y la pantalla de **Victoria** (Guadalupe, #36).
 - **Nivel 2: Pantano de Bruma**, con Esqueleto Errante, Asesino Óseo y la guardiana Bruja del Pantano, más su escenografía y su música (Guadalupe, #27).
 - **Guardado de partida y récord:** se guarda al encender una hoguera y al pasar de nivel; botón **Continuar** y récord en el título (Guadalupe, #28).
 - **Créditos con foto y nombre** de cada integrante.
-- **Empaque:** portada del juego, pantalla de arranque con la portada y página web propia con barra de carga y links de descarga. La herramienta `tools/keyart.gd` renderiza escenas del juego sin interfaz.
+- **Empaque:** portada del juego, pantalla de arranque con la portada y página web propia con barra de carga y links de descarga. La herramienta `tools/keyart.gd` renderiza escenas del juego sin interfaz. Portada alternativa del castillo (Guadalupe, #37).
+- **Ejecutables** para Windows (64 bits) y macOS (Intel y Apple Silicon) en el Release `v1.0.0`.
 - **Versión web publicada** en https://cazador.loopsoftware.com.mx, con despliegue automático desde la rama `web`.
 - Instrucciones de descarga e instalación para navegador, Windows y macOS en el README.
-- El recorrido automático acepta `--level` para probar cualquier nivel.
-- Pruebas nuevas: grupo S (pantano), grupo G (guardado), I-10 e I-11 (créditos). En total, 84.
+- El recorrido automático acepta `--level` para probar cualquier nivel y `--all` para jugar la partida completa con el mismo cazador.
+- Pruebas nuevas: grupo S (pantano), grupo G (guardado), grupo K (castillo), I-10 e I-11 (créditos). En total, 90.
 
 ### Cambiado
-- La pantalla de título muestra «Versión 0.2.0-beta» (antes repetía «beta»).
+- La pantalla de título muestra «Versión 1.0.0» (antes decía «Versión beta 0.2.0-beta»).
+- El nivel que se muestra de los enemigos en batalla crece más despacio: jefes 3, 5 y 7, y enemigos 1, 3 y 5. Sus estadísticas no cambian (Guadalupe, #36).
 
 ### Corregido
 - El recorrido automático ya no escribe en la partida guardada ni en el récord del jugador.
-
-### Pendiente para la 1.0.0
-- Nivel 3: Castillo de Ceniza y el jefe final, el Señor de la Ceniza (Guadalupe, #32).
-- Release `v1.0.0` con los ejecutables de Windows y macOS.
 
 ## [0.2.0-beta] · 22 de noviembre de 2026 (Act 2)
 

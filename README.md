@@ -2,7 +2,7 @@
 
 > *Plata para los muertos. Acero para los hombres.*
 
-Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batallas por turnos**, ambientado en un mundo de fantasía oscura y desarrollado en equipo con el motor gráfico **Godot 4**. Versión actual: **0.2.0-beta**.
+Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batallas por turnos**, ambientado en un mundo de fantasía oscura y desarrollado en equipo con el motor gráfico **Godot 4**. Versión actual: **1.0.0**, con los tres niveles de la historia.
 
 ![Portada de El Último Cazador](docs/img/final/portada.png)
 
@@ -13,11 +13,12 @@ Juego de acción y aventura 3D con **desplazamiento lateral (2.5D)** y **batalla
 | 📦 **Repositorio** | https://github.com/ElJavierB0/el-ultimo-cazador-ue5 |
 | 📋 **Proyecto (tarjetas)** | https://github.com/users/ElJavierB0/projects/3 |
 | 🎮 **Caso práctico (prototipo jugable)** | https://ultimo.loopsoftware.com.mx · [código](https://github.com/ElJavierB0/el-ultimo-cazador) |
+| 🚀 **Act 3 · Portafolio de evidencias** (liberación y distribución) | [docs/Act3-Portafolio-de-Evidencias.docx](docs/Act3-Portafolio-de-Evidencias.docx) |
 | 📘 **Act 2 · Portafolio de evidencias** (beta, manual y reporte de pruebas) | [docs/Act2-Portafolio-de-Evidencias.docx](docs/Act2-Portafolio-de-Evidencias.docx) |
 | 📄 **Act 1 · GDD** | [docs/GDD-El-Ultimo-Cazador-UE5.docx](docs/GDD-El-Ultimo-Cazador-UE5.docx) |
 | 🖥️ **Act 1 · Documento técnico** | [docs/Documento-Tecnico-Hardware-Software.docx](docs/Documento-Tecnico-Hardware-Software.docx) |
 
-> **Creación de Videojuegos.** Act 1, parte 2: planeación en equipo. **Act 2: beta del videojuego con POO.** Act 3: liberación y distribución.
+> **Creación de Videojuegos.** Act 1, parte 2: planeación en equipo. Act 2: beta del videojuego con POO. **Act 3: liberación y distribución.**
 
 ---
 
@@ -40,11 +41,20 @@ Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 - **Pantalla de arranque:** la misma portada aparece al abrir el juego en Windows y macOS mientras carga.
 - **Página web** ([`juego/web/shell.html`](juego/web/shell.html)): en lugar de la pantalla negra de Godot, la portada con barra de carga, controles y links de descarga. Se adapta a pantallas angostas.
 - **Ícono** de la app: [`juego/assets/icon.svg`](juego/assets/icon.svg).
+- **Portada alternativa** del Castillo de Ceniza, de Guadalupe ([`docs/img/final/portada_castillo.png`](docs/img/final/portada_castillo.png)).
 
 | | |
 |---|---|
 | ![](docs/img/final/web_carga.png) Página web mientras carga | ![](docs/img/final/creditos.png) Créditos con foto y nombre de cada integrante |
-| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/como_jugar.png) Cómo jugar |
+| ![](docs/img/final/titulo.png) Pantalla de título | ![](docs/img/final/portada_castillo.png) Portada alternativa |
+
+### Escenas de la versión final
+| | |
+|---|---|
+| ![](docs/img/beta/07_exploracion.png) Nivel 1: Bosque de Velmora | ![](docs/img/beta/11_guardian_accion.png) Caballero Caído, guardián del bosque |
+| ![](docs/img/beta/14_pantano_exploracion.png) Nivel 2: Pantano de Bruma | ![](docs/img/beta/15_pantano_guardian.png) Bruja del Pantano |
+| ![](docs/img/final/castillo_exploracion.png) Nivel 3: Castillo de Ceniza | ![](docs/img/final/castillo_guardian.png) Señor de la Ceniza, jefe final |
+| ![](docs/img/beta/09_trueque.png) Trueque en la hoguera | ![](docs/img/final/victoria.png) Victoria |
 
 ---
 
@@ -79,7 +89,7 @@ La beta incluye **dos niveles completos**: el Bosque de Velmora y el Pantano de 
 ```bash
 godot --headless --path juego --import                      # primera vez
 godot --path juego                                          # jugar
-godot --headless --path juego res://tests/tests.tscn        # 84 pruebas automáticas
+godot --headless --path juego res://tests/tests.tscn        # 90 pruebas automáticas
 ```
 
 ### Controles
