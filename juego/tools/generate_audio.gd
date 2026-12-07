@@ -23,6 +23,9 @@ const TRACKS := {
 	"swamp": {"bpm": 84, "wave": "triangle",
 		"lead": "D4 - F4 - A4 - G4 .  F4 - E4 - D4 - - .  A#4 - A4 - G4 - F4 .  E4 - - . A4 - - .  D5 - C5 - A#4 - A4 .  G4 - A4 - A#4 - - .  A4 - G4 - F4 - E4 .  D4 - - - - - - .",
 		"bass": "D2 - - - A2 - - -  D2 - - - A2 - - -  A#1 - - - F2 - - -  A1 - - - E2 - - -  D2 - - - A2 - - -  G1 - - - D2 - - -  A1 - - - E2 - - -  D2 - - - - - - -"},
+	"castle": {"bpm": 96, "wave": "saw",
+		"lead": "C5 . C5 D#5 G5 - F5 D#5  D5 - G4 - B4 - D5 .  C5 . C5 D#5 G5 - G#5 G5  F5 - D#5 - D5 - - .  G#4 . G#4 C5 D#5 - D5 C5  A#4 - G4 - A#4 - D5 .  C5 D5 D#5 F5 G5 - F#5 G5  C5 - - - - - - .",
+		"bass": "C2 C3 C2 C3 C2 C3 C2 C3  G1 G2 G1 G2 G1 G2 G1 G2  C2 C3 C2 C3 C2 C3 C2 C3  G#1 G#2 G#1 G#2 G1 G2 G1 G2  G#1 G#2 G#1 G#2 G#1 G#2 G#1 G#2  A#1 A#2 A#1 A#2 A#1 A#2 A#1 A#2  F1 F2 F1 F2 G1 G2 G1 G2  C2 - - - - - - -"},
 }
 
 
