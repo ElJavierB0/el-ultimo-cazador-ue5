@@ -180,7 +180,7 @@ El diseño del juego (historia, personajes, mecánicas, niveles y puntaje) no ca
 | Elemento | Descripción |
 |---|---|
 | **Motor** | Godot 4.7 (planeado originalmente en Unreal Engine 5) |
-| **Plataforma** | PC (Windows y macOS), distribución en itch.io |
+| **Plataforma** | Navegador (cazador.loopsoftware.com.mx), Windows y macOS (Releases de GitHub) |
 | **Género** | Plataformas de acción 2.5D + RPG por turnos |
 | **Público objetivo** | 13 años en adelante (ESRB T), jugadores de PC que disfrutan los indie de fantasía oscura |
 | **Duración** | 45 a 60 minutos · 1 jugador |
@@ -236,7 +236,7 @@ Monedas, pociones, hogueras, puerta sellada del guardián y medallón (detecta e
 El guion completo (prólogo, diálogos de batalla, escenas entre niveles y epílogo) está en el GDD, sección 12.
 
 ### Música y efectos de audio
-- **Música original por nivel** (en la beta: título, bosque, batalla y jefe), sintetizada por código a partir de partituras propias.
+- **Música original** (título, bosque, pantano, castillo, batalla y jefe), sintetizada por código a partir de partituras propias.
 - **Efectos:** salto, moneda, poción, hoguera, cortes de acero y plata, fuego, escudo, golpes, victoria, derrota, menú y medallón.
 
 ### Score (cálculo sobre los eventos)
@@ -264,7 +264,7 @@ puntaje = Σ(puntos de eventos) + Σ(bonos de tiempo) + vidas × 1000
 | 1. Planeación (Act 1) | GDD, documento técnico, README y tablero | Ambos |
 | 2. Preproducción | Concept art con IA, proyecto base en Godot, mapa del nivel 1 | Guadalupe: arte · Javier: proyecto |
 | 3. Producción | Personajes, animaciones, niveles, batalla, interfaz, música y efectos | Ambos |
-| 4. Pruebas y liberación | Pruebas beta, balance, empaquetado para PC y publicación en itch.io | Ambos |
+| 4. Pruebas y liberación | Pruebas beta, balance, empaque, publicación web y Release para Windows y macOS | Ambos |
 
 ### Quién va a trabajar en qué
 | Área | Javier | Guadalupe |
@@ -284,7 +284,7 @@ puntaje = Σ(puntos de eventos) + Σ(bonos de tiempo) + vidas × 1000
 - **Tablero:** Pendiente → En progreso → En revisión → Hecho, con campos **Responsable** y **Fase**, e issues de programación y de **elaboración artística**.
 
 ### Arte
-La beta usa modelos KayKit (CC0) recoloreados con un shader propio. El arte propio sigue planeado así: concept art (IA de imágenes) → modelo base (IA de imagen a 3D) → limpieza en Blender → rig y animación con Mixamo → importación al motor. Cada asset generado tiene su tarjeta en el tablero con la herramienta usada y su licencia.
+La versión final usa modelos y animaciones KayKit (CC0) recoloreados con un shader propio de paletas ([`palette.gdshader`](juego/shaders/palette.gdshader)), una paleta distinta por enemigo y por vestimenta. El arte propio con IA que se planeó en la Act 1 (concept art, modelos y rigging) quedó fuera del alcance de la entrega.
 
 ---
 
