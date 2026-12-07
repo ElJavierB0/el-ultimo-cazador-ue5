@@ -22,7 +22,8 @@ func _init(enemy: Enemy, level_index: int) -> void:
 	_hp = _max_hp
 	_atk = data.atk + level_index * 2
 	_def = data.def + level_index
-	_level = (5 if boss else 2) + level_index * 4
+	# Nivel que se muestra en la batalla (no cambia las estadísticas): jefes 3, 5 y 7; enemigos 1, 3 y 5.
+	_level = (3 if boss else 1) + level_index * 2
 
 
 func hp() -> int:

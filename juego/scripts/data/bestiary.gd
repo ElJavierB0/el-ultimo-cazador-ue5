@@ -66,6 +66,27 @@ const ENEMIES := {
 			{"name": "Niebla", "power": 2, "weight": 1, "effect": "lower_atk", "anim": "cast"},
 		],
 	},
+	# ---------- Nivel 3: Castillo de Ceniza ----------
+	"hechicero": {
+		"name": "Hechicero Esquelético", "type": "nomuerto", "hp": 30, "atk": 8, "def": 2, "xp": 70, "score": 220, "coins": 6,
+		"model": {"file": "Skeleton_Mage", "height": 1.65, "eyes": Color("#c27aff"),
+			"hue": -0.02, "sat": 0.45, "light": 0.55, "tint": Color("#5a1a14"), "tint_amount": 0.3},
+		"moves": [
+			{"name": "Rayo sombrío", "power": 6, "weight": 3, "anim": "cast"},
+			{"name": "Lamento", "power": 0, "weight": 1, "effect": "lower_atk", "anim": "raise"},
+		],
+	},
+	"senor": {
+		"name": "Señor de la Ceniza", "type": "nomuerto", "hp": 90, "atk": 10, "def": 4, "xp": 400, "score": 2500, "coins": 30,
+		"boss": true,
+		"model": {"file": "Skeleton_Warrior", "height": 2.8, "eyes": Color("#ff7a1a"),
+			"hue": 0.0, "sat": 0.3, "light": 0.38, "tint": Color("#2a0806"), "tint_amount": 0.45},
+		"moves": [
+			{"name": "Hoja de ceniza", "power": 7, "weight": 3},
+			{"name": "Llamarada negra", "power": 10, "weight": 1, "anim": "cast"},
+			{"name": "Absorber", "power": 4, "weight": 1, "effect": "drain"},
+		],
+	},
 }
 
 const TYPE_LABEL := {"humano": "Humano", "nomuerto": "No-muerto", "arcano": "Arcano"}

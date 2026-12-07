@@ -8,6 +8,7 @@ const START_LIVES := 3
 const LEVELS: Array[String] = [
 	"res://scripts/levels/level_forest.gd",
 	"res://scripts/levels/level_swamp.gd",
+	"res://scripts/levels/level_castle.gd",
 ]
 
 var hunter: Hunter

@@ -332,6 +332,42 @@ func _test_level() -> void:
 	level.player.invulnerable = 0.0
 	result = await _fight(level, witch, _smart)
 	_case("S-04", "Guardián: vencer a la bruja abre la puerta", result == "win" and level.door.opened, result)
+	await _seconds(0.3)
+	level.player.global_position = level.door.global_position + Vector3(0, -1.1, 0)
+	await _seconds(3.0)
+	_main._after_level()
+	await _frames(3)
+	_case("S-05", "Al terminar el pantano la partida avanza al nivel 3 (ya no es el último)", Game.level_index == 2 and not Game.score.summary().has("LIFE_BONUS"))
+
+	# Nivel 3: Castillo de Ceniza
+	_section("Nivel 3 (integración)")
+	_main.start_level()
+	await _frames(5)
+	level = _main.current as LevelBase
+	await _seconds(0.6)
+	_case("K-01", "El Castillo de Ceniza carga con jugador, puerta y HUD", level is LevelCastle and level.player != null and level.door != null and level.hud != null)
+	level.player.invulnerable = 0.0
+	Game.lives = Game.START_LIVES
+	var castle_lives := Game.lives
+	level.player.global_position = Vector3(17.5, 1.0, 0)
+	await _seconds(2.2)
+	_case("K-02", "Peligro: caer a un foso del castillo quita una vida", Game.lives == castle_lives - 1, str(Game.lives))
+	var lord := _find_enemy(level, "senor")
+	_case("K-03", "El Señor de la Ceniza es el guardián y jefe del nivel", lord is Guardian and lord.is_boss())
+	Game.hunter.full_heal()
+	Game.hunter.potions = 5
+	level.player.invulnerable = 0.0
+	result = await _fight(level, lord, _smart)
+	_case("K-04", "Guardián: vencer al Señor de la Ceniza abre la puerta", result == "win" and level.door.opened, result)
+	await _seconds(0.3)
+	level.player.global_position = level.door.global_position + Vector3(0, -1.1, 0)
+	await _seconds(3.0)
+	_main._after_level()
+	await _frames(3)
+	_main.show_victory()
+	await _frames(3)
+	_case("K-05", "Al terminar el nivel 3 se muestra «Victoria» y no «Fin de la beta»",
+		_screen_has("Victoria") and not _screen_has("Fin de la beta") and Game.score.summary().has("LIFE_BONUS"))
 
 	# Fin de la partida
 	Game.new_game()
@@ -463,6 +499,14 @@ func _fight(level: LevelBase, foe: Enemy, strategy: Callable) -> String:
 	Events.battle_finished.disconnect(listen)
 	await _frames(3)
 	return outcome[0]
+
+
+## La pantalla actual tiene una etiqueta con ese texto exacto.
+func _screen_has(text: String) -> bool:
+	for node: Node in _main.current.find_children("*", "Label", true, false):
+		if (node as Label).text == text:
+			return true
+	return false
 
 
 func _find_enemy(level: LevelBase, kind: String) -> Enemy:
